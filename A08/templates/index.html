@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChEMBL compound lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">CHEMICAL DATABASE LOOKUP</p>
+        <h1>Find a compound in ChEMBL</h1>
+        <p>Enter a chemical structure as a SMILES string to look up its ChEMBL record.</p>
+      </header>
+
+      <form class="search-form" method="post">
+        <label for="smiles">SMILES structure</label>
+        <div class="search-row">
+          <input
+            id="smiles"
+            name="smiles"
+            type="text"
+            value="{{ smiles }}"
+            maxlength="500"
+            placeholder="For example: CC(=O)O"
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Search</button>
+        </div>
+      </form>
+
+      {% if error %}
+        <section class="notice" role="status">{{ error }}</section>
+      {% endif %}
+
+      {% if compound %}
+        <section class="result" aria-labelledby="result-title">
+          <div class="result-heading">
+            <div>
+              <p class="eyebrow">FIRST MATCH</p>
+              <h2 id="result-title">{{ compound.name }}</h2>
+            </div>
+            <a
+              class="chembl-link"
+              href="https://www.ebi.ac.uk/chembl/compound_report_card/{{ compound.chembl_id }}/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >{{ compound.chembl_id }} ↗</a>
+          </div>
+          <dl class="details">
+            <div><dt>Submitted SMILES</dt><dd class="smiles">{{ smiles }}</dd></div>
+            <div><dt>Canonical SMILES</dt><dd class="smiles">{{ compound.canonical_smiles }}</dd></div>
+            <div><dt>Molecular formula</dt><dd>{{ compound.formula }}</dd></div>
+            <div><dt>Molecular weight</dt><dd>{{ compound.molecular_weight }} g/mol</dd></div>
+            <div><dt>Molecule type</dt><dd>{{ compound.molecule_type }}</dd></div>
+            <div><dt>Maximum development phase</dt><dd>{{ compound.max_phase }}</dd></div>
+            <div><dt>First approval</dt><dd>{{ compound.first_approval }}</dd></div>
+          </dl>
+          <p class="source">Compound data provided by the ChEMBL database.</p>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
