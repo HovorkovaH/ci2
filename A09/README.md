@@ -71,3 +71,12 @@ Internet access is required for ChEMBL lookups. The app binds to
 ```bash
 python -m unittest -v
 ```
+
+## Push to git 
+
+Verify the latest commit and preapre to push to GitHub again
+```git commit -a -m "Update project files"```
+```git log -1 --oneline```
+```git push```
+
+Reload GitHub to show the changes
