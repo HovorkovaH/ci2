@@ -90,3 +90,12 @@ POV-Ray commands installed above. The backend tests in `test_app.py` exercise
 input validation, JSON errors, and the renderer handoff with isolated mocks.
 The browser tests include a deterministic JavaScript/API rendering test and a
 live ChEMBL/Open Babel/POV-Ray test, which runs under WSL/Linux.
+
+## Push to git 
+
+Verify the latest commit and preapre to push to GitHub again
+```git commit -a -m "Update project files"```
+```git log -1 --oneline```
+```git push```
+
+Reload GitHub to show the changes
