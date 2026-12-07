@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChEMBL 3D molecule lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">CHEMICAL DATABASE LOOKUP</p>
+        <h1>Explore a molecule</h1>
+        <p>Search ChEMBL by SMILES and view a generated 3D model.</p>
+      </header>
+
+      <form class="search-form" id="search-form">
+        <label for="smiles">SMILES structure</label>
+        <div class="search-row">
+          <input
+            id="smiles"
+            name="smiles"
+            type="text"
+            maxlength="500"
+            placeholder="For example: CC(=O)O"
+            autocomplete="off"
+            required
+          >
+          <button id="submit-button" type="submit">Search</button>
+        </div>
+      </form>
+
+      <p class="notice" id="status-message" role="status" aria-live="polite" hidden></p>
+      <section class="result" id="result" aria-live="polite" hidden></section>
+    </main>
+  </body>
+</html>
