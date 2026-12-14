@@ -67,12 +67,6 @@ record the submitted SMILES and UTC receipt time. Choose **POV-Ray** to enter a
 SMILES structure and render its 3D image. ChEMBL lookups require Internet
 access. Generated PNG files are written to `static/generated/`.
 
-## Push to git 
-
-Verify the latest commit and preapre to push to GitHub again
-```git commit -a -m "Update project files"```
-```git log -1 --oneline```
-```git push```
 
 Reload GitHub to show the changes
 
@@ -81,3 +75,10 @@ To run the tests:
 ```bash
 python manage.py test
 ```
+
+## Push to git 
+
+Verify the latest commit and preapre to push to GitHub again
+```git commit -a -m "Update project files"```
+```git log -1 --oneline```
+```git push```
