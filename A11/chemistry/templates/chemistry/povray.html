@@ -1,0 +1,27 @@
+{% extends "chemistry/base.html" %}
+
+{% block title %}POV-Ray image | Chemistry Server{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="eyebrow">3D MOLECULE RENDERER</p>
+    <h1>POV-Ray molecule image</h1>
+    <p>Enter a SMILES structure to generate a 3D model with Open Babel and render it with POV-Ray.</p>
+    <form method="post" class="smiles-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label for="{{ form.smiles.id_for_label }}">{{ form.smiles.label }}</label>
+      {{ form.smiles }}
+      {{ form.smiles.errors }}
+      <button type="submit">Generate image</button>
+    </form>
+  </section>
+
+  {% if image_url %}
+    <section class="panel result" aria-labelledby="image-heading">
+      <h2 id="image-heading">Rendered molecule</h2>
+      <p class="smiles">SMILES: {{ form.cleaned_data.smiles }}</p>
+      <img class="molecule-image" src="{{ image_url }}" alt="POV-Ray 3D molecular structure">
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Chemistry Server{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'chemistry/styles.css' %}">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{% url 'chemistry:home' %}">Chemistry Server</a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'chemistry:home' %}">Home</a>
+        <a href="{% url 'chemistry:chembl' %}">ChEMBL</a>
+        <a href="{% url 'chemistry:povray' %}">POV-Ray</a>
+      </nav>
+    </header>
+    <main class="page">
+      {% if messages %}
+        <div class="messages" aria-live="polite">
+          {% for message in messages %}
+            <p class="message message-{{ message.tags }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">Chemical data from ChEMBL. Images generated with Open Babel and POV-Ray.</footer>
+  </body>
+</html>

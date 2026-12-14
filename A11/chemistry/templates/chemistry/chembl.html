@@ -1,0 +1,41 @@
+{% extends "chemistry/base.html" %}
+
+{% block title %}ChEMBL lookup | Chemistry Server{% endblock %}
+
+{% block content %}
+  <section class="panel">
+    <p class="eyebrow">COMPOUND DATABASE</p>
+    <h1>ChEMBL lookup</h1>
+    <p>Enter a SMILES structure to find its first matching ChEMBL record.</p>
+    <form method="post" class="smiles-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label for="{{ form.smiles.id_for_label }}">{{ form.smiles.label }}</label>
+      {{ form.smiles }}
+      {{ form.smiles.errors }}
+      <button type="submit">Search ChEMBL</button>
+    </form>
+  </section>
+
+  {% if compound %}
+    <section class="panel result" aria-labelledby="compound-name">
+      <div class="result-heading">
+        <div>
+          <p class="eyebrow">FIRST MATCH</p>
+          <h2 id="compound-name">{{ compound.name }}</h2>
+        </div>
+        <a class="chembl-id" href="https://www.ebi.ac.uk/chembl/compound_report_card/{{ compound.chembl_id }}/" target="_blank" rel="noopener noreferrer">{{ compound.chembl_id }}</a>
+      </div>
+      <dl class="details">
+        <div><dt>Submitted SMILES</dt><dd class="smiles">{{ form.cleaned_data.smiles }}</dd></div>
+        <div><dt>Canonical SMILES</dt><dd class="smiles">{{ compound.canonical_smiles }}</dd></div>
+        <div><dt>Molecular formula</dt><dd>{{ compound.formula }}</dd></div>
+        <div><dt>Molecular weight</dt><dd>{{ compound.molecular_weight }} g/mol</dd></div>
+        <div><dt>Molecule type</dt><dd>{{ compound.molecule_type }}</dd></div>
+        <div><dt>Maximum development phase</dt><dd>{{ compound.max_phase }}</dd></div>
+        <div><dt>First approval</dt><dd>{{ compound.first_approval }}</dd></div>
+      </dl>
+      <p class="source">Compound information provided by the ChEMBL database.</p>
+    </section>
+  {% endif %}
+{% endblock %}

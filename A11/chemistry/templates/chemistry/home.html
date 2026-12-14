@@ -1,0 +1,23 @@
+{% extends "chemistry/base.html" %}
+
+{% block title %}Home | Chemistry Server{% endblock %}
+
+{% block content %}
+  <section class="welcome">
+    <p class="eyebrow">WELCOME</p>
+    <h1>Explore chemical structures</h1>
+    <p>Look up compound information from ChEMBL or create a 3D molecular image from a SMILES structure.</p>
+  </section>
+  <section class="function-cards" aria-label="Available functions">
+    <article class="card">
+      <h2>ChEMBL lookup</h2>
+      <p>Search the ChEMBL database by SMILES and view the first matching compound.</p>
+      <a class="button-link" href="{% url 'chemistry:chembl' %}">Search ChEMBL</a>
+    </article>
+    <article class="card">
+      <h2>POV-Ray molecule image</h2>
+      <p>Generate and display a ball-and-stick 3D image of a molecule.</p>
+      <a class="button-link" href="{% url 'chemistry:povray' %}">Create an image</a>
+    </article>
+  </section>
+{% endblock %}
